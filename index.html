@@ -19,6 +19,9 @@ function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,j)=>e.classList
 function mode(m){view.className=m;bar.forEach(b=>b.firstChild.src=L[b.dataset.k][b.dataset.k===m?1:0])}
 function openMail(n){big.srcdoc=M[n].replace('<head>','<head><base target="_blank">').replace('href="#descadastro"','href="#descadastro" target="_self"');modal.classList.add('on');mode(view.className||'mobile')}
 function shut(){modal.classList.remove('on');big.srcdoc=''}
+// links do e-mail abrem em uma janela separada (a loja não carrega dentro do iframe)
+big.addEventListener('load',()=>{const d=big.contentDocument;d&&d.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(!a)return;e.preventDefault();
+const w=Math.min(1280,screen.availWidth),h=screen.availHeight;window.open(a.href,'_blank','noopener,noreferrer,popup,width='+w+',height='+h)})});
 addEventListener('keydown',e=>{if(modal.classList.contains('on')){if(e.key==='Escape')shut();return}
 if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();go(i-1)}if(e.key==='Home')go(0);if(e.key==='End')go(s.length-1);if(e.key==='f')document.documentElement.requestFullscreen()});
 addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){o.blur();openMail(+o.dataset.open);return}
